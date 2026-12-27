@@ -457,6 +457,10 @@
       flex-shrink: 0;
     }
 
+    .money-choices .choice-btn {
+      font-size: clamp(1rem, 3.5vw, 1.6rem);
+    }
+
     .choice-btn {
       font-family: 'Fredoka One', cursive;
       font-size: clamp(1.8rem, 7vw, 3.2rem);

@@ -307,6 +307,7 @@ function renderMoney(q, onAnswer) {
     display.innerHTML = `<div class="math-equation" style="font-size:clamp(1rem,3.5vw,1.4rem);line-height:1.4;">An item costs ${formatCents(q.price)}.<br>You pay with ${formatCents(q.paid)}.<br>How much change do you get?</div>`;
   }
   renderChoiceGrid(q.choices, onAnswer);
+  document.getElementById('quiz-choices').classList.add('money-choices');
 }
 
 // ── Topic dispatcher ───────────────────────────────────────────────
