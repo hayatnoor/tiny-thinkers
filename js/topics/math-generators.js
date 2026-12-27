@@ -41,6 +41,50 @@ function renderCounting(q, onAnswer) {
   renderChoiceGrid(q.choices, onAnswer);
 }
 
+// ── Number bonds (KG: whole on top, two parts below, one missing) ──
+function generateNumberBond(params) {
+  const whole = Math.floor(Math.random() * (params.wholeMax - 1)) + 2;
+  const left = Math.floor(Math.random() * (whole - 1)) + 1;
+  const values = { whole, left, right: whole - left };
+  const slots = Object.keys(values);
+  const missing = slots[Math.floor(Math.random() * slots.length)];
+  const answer = values[missing];
+  const choices = shuffle([answer, ...numericDistractors(answer, 3, 1, params.wholeMax)]);
+  return { ...values, missing, choices, answer };
+}
+
+// One circle of the bond: the numeral with that many dots beneath it
+// (rows of 5) so pre-readers can count, or a "?" for the missing number.
+function bondCircle(q, slot, cx, cy) {
+  const isMissing = q.missing === slot;
+  const value = q[slot];
+  const dots = isMissing ? '' : Array.from({ length: value }, (_, i) => {
+    const row = Math.floor(i / 5);
+    const inRow = Math.min(5, value - row * 5);
+    const x = cx + (i % 5 - (inRow - 1) / 2) * 8;
+    return `<circle class="bond-dot" cx="${x}" cy="${cy + 11 + row * 8}" r="3"/>`;
+  }).join('');
+  return `
+    <g class="bond-circle bond-${slot}${isMissing ? ' bond-missing' : ''}">
+      <circle class="bond-ring" cx="${cx}" cy="${cy}" r="32"/>
+      <text x="${cx}" y="${isMissing ? cy + 11 : cy + 2}">${isMissing ? '?' : value}</text>
+      ${dots}
+    </g>`;
+}
+
+function renderNumberBond(q, onAnswer) {
+  document.getElementById('quiz-display').innerHTML = `
+    <svg class="number-bond" viewBox="0 0 200 150">
+      <line x1="100" y1="36" x2="45" y2="114"/>
+      <line x1="100" y1="36" x2="155" y2="114"/>
+      ${bondCircle(q, 'whole', 100, 36)}
+      ${bondCircle(q, 'left', 45, 114)}
+      ${bondCircle(q, 'right', 155, 114)}
+    </svg>
+    <div class="math-equation" style="font-size:clamp(1.1rem,4vw,1.6rem);">What number is missing?</div>`;
+  renderChoiceGrid(q.choices, onAnswer);
+}
+
 // ── Place value (1st-5th: scales from 2-digit add/sub to decimals+rounding) ──
 function generatePlaceValue(params) {
   if (params.rounding && Math.random() < 0.3) return generateRounding(params);
@@ -313,6 +357,7 @@ function renderMoney(q, onAnswer) {
 // ── Topic dispatcher ───────────────────────────────────────────────
 const MATH_TOPIC_HANDLERS = {
   'counting':                     { generate: generateCounting,     render: renderCounting },
+  'number-bonds':                 { generate: generateNumberBond,   render: renderNumberBond },
   'place-value':                  { generate: generatePlaceValue,   render: renderPlaceValue },
   'skip-counting-multiplication': { generate: generateSkipMultiply, render: renderSkipMultiply },
   'time':                         { generate: generateTime,         render: renderTime },

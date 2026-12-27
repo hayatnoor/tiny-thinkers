@@ -13,13 +13,14 @@ describe('Navigation', () => {
     cy.contains('5th').should('be.visible');
   });
 
-  it('KG opens the welcome screen with all seven activity buttons', () => {
+  it('KG opens the welcome screen with all eight activity buttons', () => {
     cy.selectGrade('KG');
     cy.get('#welcome').should('have.class', 'active');
     cy.contains('Tiny Thinkers').should('be.visible');
     cy.contains('🔤 Letters').should('be.visible');
     cy.contains('🔢 Numbers').should('be.visible');
     cy.contains('🧮 Math').should('be.visible');
+    cy.contains('🔗 Number Bonds').should('be.visible');
     cy.contains('📖 Sight Words').should('be.visible');
     cy.contains('🌙 Arabic').should('be.visible');
     cy.contains('🔷 Shapes').should('be.visible');

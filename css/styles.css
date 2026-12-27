@@ -449,6 +449,29 @@
       line-height: 1;
     }
 
+    .number-bond {
+      flex: 0 1 auto;
+      min-height: 0;
+      width: min(88%, 460px);
+      height: 100%;
+      max-height: 38vh;
+    }
+    .number-bond line { stroke: #a78bfa; stroke-width: 5; }
+    .number-bond text {
+      font-family: 'Fredoka One', cursive;
+      font-size: 30px;
+      text-anchor: middle;
+      fill: #365314;
+    }
+    .bond-ring { fill: #ede9fe; stroke: #a78bfa; stroke-width: 4; }
+    .bond-missing .bond-ring { fill: #fef9c3; stroke: #f59e0b; stroke-dasharray: 7 5; }
+    .bond-dot { fill: #fb923c; }
+    /* Phones in landscape: bond beside the question so it stays readable. */
+    @media (max-height: 480px) {
+      #quiz-display:has(.number-bond) { flex-direction: row; }
+      .number-bond { width: auto; max-height: 94%; }
+    }
+
     .math-choices {
       display: flex;
       gap: clamp(10px, 3vw, 22px);
