@@ -25,6 +25,10 @@ const MATH_TOPIC_META = {
 };
 
 const MATH_PARAMS = {
+  // KG only: opened straight from the KG home menu, not the topic picker.
+  'number-bonds': {
+    kg: { wholeMax: 10 },
+  },
   'counting': {
     '1st': { countMax: 20 },
   },
